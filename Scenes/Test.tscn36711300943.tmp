@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://btq2lt4sfnb1h"]
+
+[ext_resource type="Script" uid="uid://34tq71oblweq" path="res://Scripts/GamePlay/Kinematic/kinematic_segment.gd" id="1_gxb1y"]
+[ext_resource type="Script" uid="uid://cami4jrfq0aw4" path="res://Scripts/GamePlay/State/state_system.gd" id="2_0dy5s"]
+[ext_resource type="Script" uid="uid://l7fgi0kk3m0u" path="res://Scripts/GamePlay/State/entity_state.gd" id="3_0dy5s"]
+[ext_resource type="Script" uid="uid://by44p30ficy" path="res://Scripts/GamePlay/Kinematic/controller.gd" id="4_kq4yt"]
+[ext_resource type="Script" uid="uid://b52pbk76gsunb" path="res://Scripts/GamePlay/Kinematic/Controllers/air_control_controller.gd" id="5_rarx8"]
+[ext_resource type="Script" uid="uid://c6b60bmr0lyif" path="res://Scripts/GamePlay/Kinematic/Controllers/enternal_motion_controller.gd" id="6_wjxug"]
+[ext_resource type="Script" uid="uid://dnwcc01h0amlc" path="res://Scripts/GamePlay/Kinematic/Controllers/friction_controller.gd" id="7_8d4ee"]
+[ext_resource type="Script" uid="uid://bt4qmiqv43j45" path="res://Scripts/GamePlay/Kinematic/Controllers/gravity_controller.gd" id="8_3la1u"]
+[ext_resource type="Script" uid="uid://ttrmxw6idwp0" path="res://Scripts/GamePlay/Kinematic/Controllers/ground_control_controller.gd" id="9_c5xim"]
+[ext_resource type="Script" uid="uid://b6pwycy0hxmyp" path="res://Scripts/GamePlay/Kinematic/Controllers/jump_controller.gd" id="10_b07cf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gxb1y"]
+size = Vector2(128, 128)
+
+[sub_resource type="CurveTexture" id="CurveTexture_ko2s7"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0dy5s"]
+radius = 8.0
+height = 48.0
+
+[sub_resource type="Curve" id="Curve_gxb1y"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.6804979, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_0dy5s"]
+curve = SubResource("Curve_gxb1y")
+
+[sub_resource type="Resource" id="Resource_x8mav"]
+script = ExtResource("5_rarx8")
+metadata/_custom_type_script = "uid://b52pbk76gsunb"
+
+[sub_resource type="Resource" id="Resource_07y4a"]
+script = ExtResource("6_wjxug")
+metadata/_custom_type_script = "uid://c6b60bmr0lyif"
+
+[sub_resource type="Resource" id="Resource_65pw5"]
+script = ExtResource("7_8d4ee")
+metadata/_custom_type_script = "uid://dnwcc01h0amlc"
+
+[sub_resource type="Resource" id="Resource_vipjb"]
+script = ExtResource("8_3la1u")
+metadata/_custom_type_script = "uid://bt4qmiqv43j45"
+
+[sub_resource type="Resource" id="Resource_mamcd"]
+script = ExtResource("9_c5xim")
+metadata/_custom_type_script = "uid://ttrmxw6idwp0"
+
+[sub_resource type="Resource" id="Resource_tww1q"]
+script = ExtResource("10_b07cf")
+metadata/_custom_type_script = "uid://b6pwycy0hxmyp"
+
+[sub_resource type="Resource" id="Resource_efk68"]
+script = ExtResource("3_0dy5s")
+state_id = &"PlayerOriginalControl"
+tags = Array[StringName]([&"Player"])
+exclusive_group = &"PlayerControl"
+controller_modules = Array[ExtResource("4_kq4yt")]([SubResource("Resource_x8mav"), SubResource("Resource_07y4a"), SubResource("Resource_65pw5"), SubResource("Resource_vipjb"), SubResource("Resource_mamcd"), SubResource("Resource_tww1q")])
+metadata/_custom_type_script = "uid://l7fgi0kk3m0u"
+
+[node name="Node2D" type="Node2D" unique_id=763407231]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=973931826]
+position = Vector2(448, 384)
+scale = Vector2(54, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1524909889]
+shape = SubResource("RectangleShape2D_gxb1y")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=1458822825]
+scale = Vector2(0.5, 128.25)
+texture = SubResource("CurveTexture_ko2s7")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1479029977]
+position = Vector2(448, 296)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1802638600]
+shape = SubResource("CapsuleShape2D_0dy5s")
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=1876365297]
+position = Vector2(1.9073486e-06, 0)
+scale = Vector2(0.062500015, 48)
+texture = SubResource("CurveTexture_0dy5s")
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=794497188]
+zoom = Vector2(0.78, 0.78)
+process_callback = 0
+limit_enabled = false
+position_smoothing_enabled = true
+position_smoothing_speed = 20.0
+
+[node name="KinematicSegment" type="Node2D" parent="CharacterBody2D" unique_id=1115517712]
+script = ExtResource("1_gxb1y")
+body_path = NodePath("..")
+state_system_path = NodePath("../StateSystem")
+
+[node name="StateSystem" type="Node2D" parent="CharacterBody2D" unique_id=569197479]
+script = ExtResource("2_0dy5s")
+initial_states = Array[ExtResource("3_0dy5s")]([SubResource("Resource_efk68")])
